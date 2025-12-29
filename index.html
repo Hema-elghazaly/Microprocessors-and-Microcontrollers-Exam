@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Elghazaly_Web Academy - Microprocessors Exam</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary: #2c3e50;
+        --secondary: #3498db;
+        --accent: #e74c3c;
+        --light: #ecf0f1;
+        --dark: #2c3e50;
+        --success: #27ae60;
+        --warning: #f39c12;
+        --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        --border-radius: 10px;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        color: var(--dark);
+        min-height: 100vh;
+        padding-bottom: 50px;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header & Logo */
+      header {
+        background: linear-gradient(to right, var(--primary), var(--secondary));
+        color: white;
+        padding: 25px 0;
+        box-shadow: var(--shadow);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+        color: white;
+        transition: transform 0.3s;
+      }
+
+      .logo:hover {
+        transform: translateY(-3px);
+      }
+
+      .logo-icon {
+        font-size: 2.8rem;
+        margin-right: 15px;
+        color: var(--light);
+      }
+
+      .logo-text {
+        font-size: 2rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+      }
+
+      .logo-subtext {
+        font-size: 0.95rem;
+        opacity: 0.85;
+        margin-top: 5px;
+        font-weight: 300;
+      }
+
+      .stats {
+        display: flex;
+        gap: 25px;
+        background: rgba(255, 255, 255, 0.15);
+        padding: 15px 25px;
+        border-radius: var(--border-radius);
+        backdrop-filter: blur(10px);
+      }
+
+      .stat-item {
+        text-align: center;
+      }
+
+      .stat-number {
+        font-size: 1.8rem;
+        font-weight: bold;
+      }
+
+      .stat-label {
+        font-size: 0.85rem;
+        opacity: 0.9;
+        margin-top: 5px;
+      }
+
+      /* Exam Sections */
+      .exam-section {
+        background: white;
+        border-radius: 15px;
+        margin: 35px 0;
+        padding: 35px;
+        box-shadow: var(--shadow);
+        transition: transform 0.3s, box-shadow 0.3s;
+        border-left: 5px solid var(--secondary);
+      }
+
+      .exam-section:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      .section-title {
+        color: var(--primary);
+        border-bottom: 3px solid var(--secondary);
+        padding-bottom: 20px;
+        margin-bottom: 30px;
+        display: flex;
+        align-items: center;
+        font-size: 1.8rem;
+      }
+
+      .section-title i {
+        margin-right: 15px;
+        font-size: 1.8rem;
+      }
+
+      /* MCQ Questions */
+      .question {
+        margin-bottom: 35px;
+        padding-bottom: 25px;
+        border-bottom: 1px dashed #e0e0e0;
+        transition: all 0.3s;
+      }
+
+      .question:last-child {
+        border-bottom: none;
+      }
+
+      .question-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 20px;
+      }
+
+      .question-number {
+        background: linear-gradient(135deg, var(--secondary), #2980b9);
+        color: white;
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 1.2rem;
+        flex-shrink: 0;
+        margin-right: 20px;
+        box-shadow: 0 3px 5px rgba(52, 152, 219, 0.3);
+      }
+
+      .question-text {
+        font-size: 1.25rem;
+        line-height: 1.6;
+        flex: 1;
+        font-weight: 500;
+      }
+
+      .options {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 15px;
+        margin-top: 20px;
+      }
+
+      .option {
+        background: var(--light);
+        border: 2px solid #ddd;
+        border-radius: var(--border-radius);
+        padding: 18px;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+      }
+
+      .option:hover {
+        border-color: var(--secondary);
+        background: #e8f4fc;
+        transform: translateY(-3px);
+      }
+
+      .option.selected {
+        border-color: var(--secondary);
+        background: #e8f4fc;
+        box-shadow: 0 3px 10px rgba(52, 152, 219, 0.2);
+      }
+
+      .option.correct {
+        border-color: var(--success);
+        background: #d5f4e6;
+      }
+
+      .option.incorrect {
+        border-color: var(--accent);
+        background: #fadbd8;
+      }
+
+      .option-letter {
+        background: var(--primary);
+        color: white;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        margin-right: 15px;
+        flex-shrink: 0;
+        font-size: 1.1rem;
+      }
+
+      .option-text {
+        flex: 1;
+        font-size: 1.1rem;
+      }
+
+      .feedback {
+        margin-top: 20px;
+        padding: 20px;
+        border-radius: var(--border-radius);
+        display: none;
+        animation: fadeIn 0.5s;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .feedback.correct {
+        background: #d5f4e6;
+        border-left: 5px solid var(--success);
+        display: block;
+      }
+
+      .feedback.incorrect {
+        background: #fadbd8;
+        border-left: 5px solid var(--accent);
+        display: block;
+      }
+
+      .feedback i {
+        margin-right: 10px;
+      }
+
+      /* Essay Questions */
+      .essay-question {
+        margin-bottom: 35px;
+        padding: 25px;
+        background: #f8f9fa;
+        border-radius: var(--border-radius);
+        border-left: 5px solid var(--warning);
+      }
+
+      .essay-question .question-text {
+        font-weight: 600;
+        margin-bottom: 20px;
+        color: var(--primary);
+        font-size: 1.3rem;
+      }
+
+      textarea {
+        width: 100%;
+        padding: 20px;
+        border: 2px solid #ddd;
+        border-radius: var(--border-radius);
+        font-size: 1.05rem;
+        resize: vertical;
+        min-height: 150px;
+        font-family: inherit;
+        transition: border-color 0.3s;
+        line-height: 1.6;
+      }
+
+      textarea:focus {
+        outline: none;
+        border-color: var(--secondary);
+        box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+      }
+
+      /* Buttons */
+      .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        margin-top: 40px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        padding: 18px 35px;
+        border: none;
+        border-radius: var(--border-radius);
+        font-size: 1.15rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 200px;
+        letter-spacing: 0.5px;
+      }
+
+      .btn i {
+        margin-right: 12px;
+        font-size: 1.2rem;
+      }
+
+      .btn-primary {
+        background: var(--secondary);
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: #2980b9;
+        transform: translateY(-5px);
+        box-shadow: 0 7px 15px rgba(52, 152, 219, 0.3);
+      }
+
+      .btn-success {
+        background: var(--success);
+        color: white;
+      }
+
+      .btn-success:hover {
+        background: #229954;
+        transform: translateY(-5px);
+        box-shadow: 0 7px 15px rgba(39, 174, 96, 0.3);
+      }
+
+      .btn-warning {
+        background: var(--warning);
+        color: white;
+      }
+
+      .btn-warning:hover {
+        background: #d68910;
+        transform: translateY(-5px);
+        box-shadow: 0 7px 15px rgba(243, 156, 18, 0.3);
+      }
+
+      /* Results */
+      .results {
+        text-align: center;
+        padding: 40px;
+        background: white;
+        border-radius: 15px;
+        box-shadow: var(--shadow);
+        margin-top: 40px;
+        display: none;
+        border-top: 5px solid var(--success);
+      }
+
+      .results.show {
+        display: block;
+        animation: fadeIn 0.5s;
+      }
+
+      .score {
+        font-size: 3.5rem;
+        font-weight: bold;
+        color: var(--secondary);
+        margin: 25px 0;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .score-text {
+        font-size: 1.3rem;
+        margin-bottom: 35px;
+        color: #555;
+      }
+
+      .progress-bar {
+        height: 25px;
+        background: #eee;
+        border-radius: 12px;
+        margin: 35px 0;
+        overflow: hidden;
+        box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+
+      .progress {
+        height: 100%;
+        background: linear-gradient(to right, var(--success), var(--secondary));
+        border-radius: 12px;
+        width: 0%;
+        transition: width 1.5s ease;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      }
+
+      .result-message {
+        font-size: 1.2rem;
+        line-height: 1.7;
+        margin: 25px 0;
+        padding: 20px;
+        background: #f8f9fa;
+        border-radius: var(--border-radius);
+      }
+
+      /* Footer */
+      footer {
+        text-align: center;
+        padding: 25px;
+        color: var(--primary);
+        margin-top: 60px;
+        border-top: 1px solid #ddd;
+      }
+
+      footer p {
+        margin: 10px 0;
+      }
+
+      /* Responsive */
+      @media (max-width: 992px) {
+        .header-content {
+          flex-direction: column;
+          gap: 25px;
+        }
+
+        .logo-text {
+          font-size: 1.8rem;
+        }
+
+        .stats {
+          width: 100%;
+          justify-content: space-around;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .question-header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .question-number {
+          margin-bottom: 15px;
+        }
+
+        .options {
+          grid-template-columns: 1fr;
+        }
+
+        .btn {
+          width: 100%;
+          margin-bottom: 15px;
+        }
+
+        .buttons {
+          flex-direction: column;
+          gap: 15px;
+        }
+
+        .exam-section {
+          padding: 25px 20px;
+        }
+
+        .section-title {
+          font-size: 1.6rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .exam-section {
+          padding: 20px 15px;
+        }
+
+        .question-text {
+          font-size: 1.15rem;
+        }
+
+        .section-title {
+          font-size: 1.4rem;
+        }
+
+        .logo-text {
+          font-size: 1.5rem;
+        }
+
+        .logo-icon {
+          font-size: 2.2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="header-content">
+          <a href="https://youtube.com/@ebrahim..elghazaly?si=6yYl1ku4ijAQfpsj" class="logo" target="_blank">
+            <i class="fas fa-laptop-code logo-icon"></i>
+            <div>
+              <div class="logo-text">Elghazaly_Web Academy</div>
+              <div class="logo-subtext">
+                Microprocessors and Microcontrollers Exam
+              </div>
+            </div>
+          </a>
+
+          <div class="stats">
+            <div class="stat-item">
+              <div class="stat-number" id="total-questions">50</div>
+              <div class="stat-label">MCQ Questions</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" id="answered-questions">0</div>
+              <div class="stat-label">Answered</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">5</div>
+              <div class="stat-label">Essay Questions</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="exam-section">
+        <h2 class="section-title">
+          <i class="fas fa-list-ol"></i> Multiple Choice Questions (Select the
+          Correct Answer)
+        </h2>
+
+        <div id="mcq-questions">
+          <!-- MCQ questions will be generated by JavaScript -->
+        </div>
+      </div>
+
+      <div class="exam-section">
+        <h2 class="section-title">
+          <i class="fas fa-edit"></i> Essay Questions (Practical Problems)
+        </h2>
+
+        <div id="essay-questions">
+          <!-- Essay questions will be generated by JavaScript -->
+        </div>
+      </div>
+
+      <div class="buttons">
+        <button class="btn btn-primary" id="check-answers">
+          <i class="fas fa-check-circle"></i> Check Answers
+        </button>
+        <button class="btn btn-success" id="show-results">
+          <i class="fas fa-chart-bar"></i> Show Results
+        </button>
+        <button class="btn btn-warning" id="reset-exam">
+          <i class="fas fa-redo"></i> Reset Exam
+        </button>
+      </div>
+
+      <div class="results" id="results-container">
+        <h2 class="section-title"><i class="fas fa-award"></i> Exam Results</h2>
+
+        <div class="score" id="final-score">0%</div>
+        <div class="score-text" id="score-text"></div>
+
+        <div class="progress-bar">
+          <div class="progress" id="score-progress"></div>
+        </div>
+
+        <p class="result-message" id="result-message"></p>
+
+        <button class="btn btn-primary" id="review-answers">
+          <i class="fas fa-search"></i> Review Answers
+        </button>
+      </div>
+    </div>
+
+    <footer>
+      <div class="container">
+        <p>© 2025 Elghazaly_Web Academy - All Rights Reserved</p>
+        <p>Microprocessors and Programmable Controllers Exam | CCE 2108</p>
+      </div>
+    </footer>
+
+    <script>
+      // Multiple Choice Questions (50 questions) - The hardest from the provided files
+      const mcqQuestions = [
+        {
+          id: 1,
+          question: "Who developed the world's first microprocessor?",
+          options: ["IBM", "Intel", "AMD", "Microsoft"],
+          correct: 1,
+          explanation:
+            "Correct answer: Intel - The first microprocessor, Intel 4004, was developed by Intel in 1971.",
+        },
+        {
+          id: 2,
+          question: "Which was the first microprocessor ever made?",
+          options: ["Intel 8080", "Intel 4004", "Intel 8085", "Pentium"],
+          correct: 1,
+          explanation:
+            "Correct answer: Intel 4004 - The first microprocessor in the world, released in 1971, was a 4-bit processor.",
+        },
+        {
+          id: 3,
+          question: "The Intel 4004 was a:",
+          options: [
+            "8-bit processor",
+            "16-bit processor",
+            "4-bit processor",
+            "32-bit processor",
+          ],
+          correct: 2,
+          explanation:
+            "Correct answer: 4-bit processor - Intel 4004 was the world's first 4-bit microprocessor.",
+        },
+        {
+          id: 4,
+          question: "How many memory locations could the Intel 4004 address?",
+          options: ["1024", "4096", "2048", "8192"],
+          correct: 1,
+          explanation:
+            "Correct answer: 4096 - The Intel 4004 could address 4096 memory locations (4K).",
+        },
+        {
+          id: 5,
+          question:
+            "The Intel 8008 was an extended version of which microprocessor?",
+          options: ["8080", "4040", "4004", "8085"],
+          correct: 2,
+          explanation:
+            "Correct answer: 4004 - Intel 8008 was an extended and faster version of the 4004 microprocessor.",
+        },
+        {
+          id: 6,
+          question: "How many bits wide was the Intel 8008 microprocessor?",
+          options: ["4-bit", "8-bit", "16-bit", "32-bit"],
+          correct: 1,
+          explanation:
+            "Correct answer: 8-bit - Intel 8008 was an 8-bit microprocessor released in 1972.",
+        },
+        {
+          id: 7,
+          question: "The Intel 8080 could address how much memory?",
+          options: ["16 KB", "32 KB", "64 KB", "128 KB"],
+          correct: 2,
+          explanation:
+            "Correct answer: 64 KB - Intel 8080 (1973) could address up to 64 KB of memory.",
+        },
+        {
+          id: 8,
+          question: "The Intel 8085 was introduced in which year?",
+          options: ["1971", "1973", "1977", "1980"],
+          correct: 2,
+          explanation:
+            "Correct answer: 1977 - Intel 8085 was released in 1977 as the last 8-bit processor from Intel.",
+        },
+        {
+          id: 9,
+          question: "The 8085 is a(n):",
+          options: [
+            "4-bit microprocessor",
+            "8-bit microprocessor",
+            "16-bit microprocessor",
+            "32-bit microprocessor",
+          ],
+          correct: 1,
+          explanation:
+            "Correct answer: 8-bit microprocessor - Intel 8085 is an 8-bit microprocessor.",
+        },
+        {
+          id: 10,
+          question: "The first 16-bit microprocessor by Intel was:",
+          options: ["8085", "8086", "8088", "80286"],
+          correct: 1,
+          explanation:
+            "Correct answer: 8086 - Intel 8086 (1978) was the first 16-bit microprocessor from Intel.",
+        },
+        {
+          id: 11,
+          question: "The 8086 could address up to:",
+          options: ["64 KB", "256 KB", "1 MB", "16 MB"],
+          correct: 2,
+          explanation:
+            "Correct answer: 1 MB - The 8086 microprocessor could address up to 1 MB of memory (2^20).",
+        },
+        {
+          id: 12,
+          question: "Which microprocessor introduced a 16 MB memory system?",
+          options: ["8086", "80286", "80386", "80486"],
+          correct: 1,
+          explanation:
+            "Correct answer: 80286 - The 80286 (1983) introduced protected mode and could address up to 16 MB of memory.",
+        },
+        {
+          id: 13,
+          question: "The Intel 80386 was the first to use a:",
+          options: [
+            "8-bit data bus",
+            "16-bit data bus",
+            "32-bit data bus",
+            "64-bit data bus",
+          ],
+          correct: 2,
+          explanation:
+            "Correct answer: 32-bit data bus - The 80386 (1986) was Intel's first 32-bit microprocessor.",
+        },
+        {
+          id: 14,
+          question: "The Pentium processor was introduced in:",
+          options: ["1989", "1991", "1993", "1995"],
+          correct: 2,
+          explanation:
+            "Correct answer: 1993 - The Pentium processor (P5) was introduced in 1993.",
+        },
+        {
+          id: 15,
+          question: "The Pentium processor had a data bus width of:",
+          options: ["16 bits", "32 bits", "64 bits", "128 bits"],
+          correct: 2,
+          explanation:
+            "Correct answer: 64 bits - The Pentium processor had a 64-bit data bus.",
+        },
+        {
+          id: 16,
+          question: "Which processor introduced multiple execution engines?",
+          options: ["80486", "Pentium", "Pentium Pro", "Pentium II"],
+          correct: 2,
+          explanation:
+            "Correct answer: Pentium Pro - The Pentium Pro (P6) introduced multiple execution units.",
+        },
+        {
+          id: 17,
+          question: "The Pentium Pro contained how many level-one caches (L1)?",
+          options: ["4K", "8K", "16K", "32K"],
+          correct: 2,
+          explanation:
+            "Correct answer: 16K - The Pentium Pro had 16K L1 cache (8K for data, 8K for instructions).",
+        },
+        {
+          id: 18,
+          question: "Which bus transfers data between the CPU and memory/I/O?",
+          options: ["Address bus", "Control bus", "Data bus", "System bus"],
+          correct: 2,
+          explanation:
+            "Correct answer: Data bus - The data bus transfers data between CPU and memory or I/O devices.",
+        },
+        {
+          id: 19,
+          question: "The address bus carries:",
+          options: [
+            "Data",
+            "Instructions",
+            "Memory or I/O addresses",
+            "Power signals",
+          ],
+          correct: 2,
+          explanation:
+            "Correct answer: Memory or I/O addresses - The address bus carries memory addresses or I/O port addresses.",
+        },
+        {
+          id: 20,
+          question: "The control bus is responsible for:",
+          options: [
+            "Carrying data",
+            "Sending control signals",
+            "Powering memory",
+            "Storing programs",
+          ],
+          correct: 1,
+          explanation:
+            "Correct answer: Sending control signals - The control bus carries control signals like read, write, interrupt, etc.",
+        },
+        {
+          id: 21,
+          question: "How many types of buses exist in a microprocessor system?",
+          options: ["2", "3", "4", "5"],
+          correct: 1,
+          explanation:
+            "Correct answer: 3 - There are three main buses: Address bus, Data bus, and Control bus.",
+        },
+        {
+          id: 22,
+          question: "The first 1 MB of memory is called:",
+          options: [
+            "Virtual memory",
+            "Real memory",
+            "Extended memory",
+            "System memory",
+          ],
+          correct: 1,
+          explanation:
+            "Correct answer: Real memory - The first 1 MB of memory is called real memory, used in real mode.",
+        },
+        {
+          id: 23,
+          question: "The transient program area (TPA) is how large?",
+          options: ["512 KB", "640 KB", "1 MB", "2 MB"],
+          correct: 1,
+          explanation:
+            "Correct answer: 640 KB - The TPA (Transient Program Area) in DOS is 640 KB.",
+        },
+        {
+          id: 24,
+          question: "The SATA interface is mainly used for:",
+          options: ["Monitors", "Keyboards", "Hard drives", "Printers"],
+          correct: 2,
+          explanation:
+            "Correct answer: Hard drives - SATA (Serial ATA) is used to connect hard drives and SSDs.",
+        },
+        {
+          id: 25,
+          question:
+            "Which bus is used to connect external peripherals at high speed?",
+          options: ["AGP", "USB", "DATA", "PCI"],
+          correct: 1,
+          explanation:
+            "Correct answer: USB - USB (Universal Serial Bus) is used to connect external peripherals.",
+        },
+        {
+          id: 26,
+          question: "The USB 3.0 standard allows data transfer rates up to:",
+          options: ["10 Mbps", "480 Mbps", "4.8 Gbps", "8 Gbps"],
+          correct: 2,
+          explanation:
+            "Correct answer: 4.8 Gbps - USB 3.0 has a maximum transfer rate of 5 Gbps (4.8 Gbps effective).",
+        },
+        {
+          id: 27,
+          question: "A microprocessor acts as the heart of a:",
+          options: [
+            "Embedded system",
+            "Computer system",
+            "Control unit",
+            "Network system",
+          ],
+          correct: 1,
+          explanation:
+            "Correct answer: Computer system - A microprocessor is the heart of a computer system.",
+        },
+        {
+          id: 28,
+          question: "A microcontroller acts as the heart of a:",
+          options: [
+            "Computer system",
+            "Embedded system",
+            "Storage device",
+            "Server",
+          ],
+          correct: 1,
+          explanation:
+            "Correct answer: Embedded system - A microcontroller is designed for embedded systems (washing machines, AC, etc.).",
+        },
+        {
+          id: 29,
+          question: "Which has on-chip memory and I/O ports?",
+          options: ["Microprocessor", "Microcontroller"],
+          correct: 1,
+          explanation:
+            "Correct answer: Microcontroller - Microcontrollers have on-chip memory, I/O ports, and peripherals.",
+        },
+        {
+          id: 30,
+          question: "Which tool is used in the practical part of this course?",
+          options: ["Arduino IDE", "Keil uVision", "Emu8086", "MPLAB"],
+          correct: 2,
+          explanation:
+            "Correct answer: Emu8086 - Emu8086 is used for learning 8086 assembly language programming.",
+        },
+        {
+          id: 31,
+          question:
+            "Which register holds the result of arithmetic and logic operations?",
+          options: ["BX", "AX", "CX", "DX"],
+          correct: 1,
+          explanation:
+            "Correct answer: AX - The AX register (Accumulator) holds results of arithmetic operations.",
+        },
+        {
+          id: 32,
+          question: "Which register is commonly used as a counter in loops?",
+          options: ["CX", "BX", "AX", "DX"],
+          correct: 0,
+          explanation:
+            "Correct answer: CX - The CX register is used as a counter in loop operations.",
+        },
+        {
+          id: 33,
+          question: "The BX register is mainly used as:",
+          options: [
+            "Accumulator",
+            "Base register for addressing memory",
+            "Counter",
+            "Stack pointer",
+          ],
+          correct: 1,
+          explanation:
+            "Correct answer: Base register for addressing memory - BX is used as a base register for memory addressing.",
+        },
+        {
+          id: 34,
+          question: "Which register points to the next instruction to execute?",
+          options: ["CS", "IP", "SP", "DS"],
+          correct: 1,
+          explanation:
+            "Correct answer: IP - The Instruction Pointer (IP) points to the next instruction to execute.",
+        },
+        {
+          id: 35,
+          question: "Which register holds the top address of the stack?",
+          options: ["BP", "SP", "SI", "DI"],
+          correct: 1,
+          explanation:
+            "Correct answer: SP - The Stack Pointer (SP) holds the address of the top of the stack.",
+        },
+        {
+          id: 36,
+          question:
+            "Which flag becomes 1 when the result of an operation is zero?",
+          options: ["Carry Flag", "Overflow Flag", "Zero Flag", "Parity Flag"],
+          correct: 2,
+          explanation:
+            "Correct answer: Zero Flag - Zero Flag (ZF) is set when the result of an operation is zero.",
+        },
+        {
+          id: 37,
+          question:
+            "Which flag indicates whether the result of an operation is negative?",
+          options: ["Sign Flag", "Carry Flag", "Zero Flag", "Overflow Flag"],
+          correct: 0,
+          explanation:
+            "Correct answer: Sign Flag - Sign Flag (SF) indicates if the result is negative (MSB = 1).",
+        },
+        {
+          id: 38,
+          question: "The Carry Flag (CF) is set when:",
+          options: [
+            "The result equals zero",
+            "A borrow or carry occurs in arithmetic",
+            "The result is negative",
+            "An overflow happens",
+          ],
+          correct: 1,
+          explanation:
+            "Correct answer: A borrow or carry occurs in arithmetic - CF is set when there's a carry out of or borrow into the MSB.",
+        },
+        {
+          id: 39,
+          question:
+            "Which flag controls the execution direction of string instructions?",
+          options: [
+            "Trap Flag",
+            "Direction Flag",
+            "Overflow Flag",
+            "Interrupt Flag",
+          ],
+          correct: 1,
+          explanation:
+            "Correct answer: Direction Flag - Direction Flag (DF) controls whether SI/DI increment or decrement in string operations.",
+        },
+        {
+          id: 40,
+          question: "Which flag enables or disables external interrupts?",
+          options: [
+            "Overflow Flag",
+            "Sign Flag",
+            "Interrupt Flag",
+            "Trap Flag",
+          ],
+          correct: 2,
+          explanation:
+            "Correct answer: Interrupt Flag - Interrupt Flag (IF) enables (1) or disables (0) maskable interrupts.",
+        },
+        {
+          id: 41,
+          question:
+            "Which register is responsible for storing processor status bits?",
+          options: ["EFLAGS/RFLAGS", "CS", "DS", "BP"],
+          correct: 0,
+          explanation:
+            "Correct answer: EFLAGS/RFLAGS - The EFLAGS (or RFLAGS) register stores processor status and control bits.",
+        },
+        {
+          id: 42,
+          question:
+            "Which segment register holds the starting address of the code segment?",
+          options: ["DS", "SS", "CS", "ES"],
+          correct: 2,
+          explanation:
+            "Correct answer: CS - The Code Segment (CS) register holds the starting address of the code segment.",
+        },
+        {
+          id: 43,
+          question: "The DS register points to:",
+          options: [
+            "Code Segment",
+            "Data Segment",
+            "Stack Segment",
+            "Extra Segment",
+          ],
+          correct: 1,
+          explanation:
+            "Correct answer: Data Segment - The Data Segment (DS) register points to the data segment.",
+        },
+        {
+          id: 44,
+          question: "The SS register is used for:",
+          options: [
+            "Extra data storage",
+            "Stack operations",
+            "Code execution",
+            "Interrupt handling",
+          ],
+          correct: 1,
+          explanation:
+            "Correct answer: Stack operations - The Stack Segment (SS) register is used for stack operations.",
+        },
+        {
+          id: 45,
+          question: "A 20-bit address bus allows addressing up to:",
+          options: ["64 KB", "1 MB", "4 GB", "16 MB"],
+          correct: 1,
+          explanation:
+            "Correct answer: 1 MB - A 20-bit address bus can address 2^20 = 1,048,576 bytes = 1 MB.",
+        },
+        {
+          id: 46,
+          question: "A 32-bit address bus can access how much memory?",
+          options: ["4 MB", "16 MB", "1 GB", "4 GB"],
+          correct: 3,
+          explanation:
+            "Correct answer: 4 GB - A 32-bit address bus can address 2^32 = 4,294,967,296 bytes = 4 GB.",
+        },
+        {
+          id: 47,
+          question:
+            "Real mode uses which formula to calculate the physical address?",
+          options: [
+            "Segment × Offset",
+            "Segment + Offset",
+            "(Segment × 10H) + Offset",
+            "Offset – Segment",
+          ],
+          correct: 2,
+          explanation:
+            "Correct answer: (Segment × 10H) + Offset - In real mode, physical address = (segment × 16) + offset.",
+        },
+        {
+          id: 48,
+          question: "In real mode, each segment can hold up to:",
+          options: ["16 KB", "32 KB", "64 KB", "1 MB"],
+          correct: 2,
+          explanation:
+            "Correct answer: 64 KB - In real mode, each segment is 64 KB in size (0000H to FFFFH).",
+        },
+        {
+          id: 49,
+          question: "What is the maximum address space in real mode?",
+          options: ["64 KB", "128 KB", "640 KB", "1 MB"],
+          correct: 3,
+          explanation:
+            "Correct answer: 1 MB - The maximum addressable memory in real mode is 1 MB.",
+        },
+        {
+          id: 50,
+          question:
+            "Protected mode was first introduced in which Intel processor?",
+          options: ["8086", "8088", "80286", "80386"],
+          correct: 2,
+          explanation:
+            "Correct answer: 80286 - Protected mode was first introduced in the 80286 processor.",
+        },
+      ];
+
+      // Essay Questions (5 questions)
+      const essayQuestions = [
+        {
+          id: 1,
+          question:
+            "Calculate the physical address in real mode given: DS = 1000H, BX = 2000H, and the instruction is MOV AX, [BX]. Show your calculations step by step.",
+        },
+        {
+          id: 2,
+          question:
+            "Explain the key differences between microprocessors and microcontrollers. Provide at least three differences with examples of applications for each.",
+        },
+        {
+          id: 3,
+          question:
+            "Given the following values in protected mode: DS selector points to a descriptor with Base = 00100000H, EBX = 00001000H, and displacement = 2000H. Calculate the effective linear address for the instruction MOV EAX, [EBX + 2000H].",
+        },
+        {
+          id: 4,
+          question:
+            "Describe the three main buses in a microprocessor system and explain the function of each. Include examples of what travels on each bus.",
+        },
+        {
+          id: 5,
+          question:
+            "Explain how segmentation in protected mode allows program relocation without changing the offset in instructions. Compare this with real mode addressing.",
+        },
+      ];
+
+      // State management
+      let userAnswers = Array(mcqQuestions.length).fill(null);
+      let essayAnswers = Array(essayQuestions.length).fill("");
+      let examChecked = false;
+
+      // Initialize the exam
+      function initExam() {
+        renderMCQQuestions();
+        renderEssayQuestions();
+        updateStats();
+
+        // Add event listeners
+        document
+          .getElementById("check-answers")
+          .addEventListener("click", checkAnswers);
+        document
+          .getElementById("show-results")
+          .addEventListener("click", showResults);
+        document
+          .getElementById("reset-exam")
+          .addEventListener("click", resetExam);
+        document
+          .getElementById("review-answers")
+          .addEventListener("click", reviewAnswers);
+      }
+
+      // Render MCQ questions
+      function renderMCQQuestions() {
+        const mcqContainer = document.getElementById("mcq-questions");
+        mcqContainer.innerHTML = "";
+
+        mcqQuestions.forEach((q, index) => {
+          const questionElement = document.createElement("div");
+          questionElement.className = "question";
+          questionElement.id = `question-${index}`;
+
+          const optionsHTML = q.options
+            .map((option, optIndex) => {
+              const letter = String.fromCharCode(65 + optIndex); // A, B, C, D
+              const isSelected = userAnswers[index] === optIndex;
+              let optionClass = "option";
+              if (isSelected) optionClass += " selected";
+              if (examChecked && optIndex === q.correct)
+                optionClass += " correct";
+              if (examChecked && isSelected && optIndex !== q.correct)
+                optionClass += " incorrect";
+
+              return `
+                        <div class="${optionClass}" data-question="${index}" data-option="${optIndex}">
+                            <div class="option-letter">${letter}</div>
+                            <div class="option-text">${option}</div>
+                        </div>
+                    `;
+            })
+            .join("");
+
+          let feedbackHTML = "";
+          if (examChecked && userAnswers[index] !== null) {
+            const isCorrect = userAnswers[index] === q.correct;
+            feedbackHTML = `
+                        <div class="feedback ${
+                          isCorrect ? "correct" : "incorrect"
+                        }">
+                            <i class="fas fa-${
+                              isCorrect ? "check-circle" : "exclamation-circle"
+                            }"></i>
+                            ${q.explanation}
+                        </div>
+                    `;
+          }
+
+          questionElement.innerHTML = `
+                    <div class="question-header">
+                        <div class="question-number">${index + 1}</div>
+                        <div class="question-text">${q.question}</div>
+                    </div>
+                    <div class="options">
+                        ${optionsHTML}
+                    </div>
+                    ${feedbackHTML}
+                `;
+
+          mcqContainer.appendChild(questionElement);
+        });
+
+        // Add click events to options
+        document.querySelectorAll(".option").forEach((option) => {
+          option.addEventListener("click", function () {
+            if (examChecked) return;
+
+            const questionIndex = parseInt(this.getAttribute("data-question"));
+            const optionIndex = parseInt(this.getAttribute("data-option"));
+
+            // Clear previous selection for this question
+            document
+              .querySelectorAll(`.option[data-question="${questionIndex}"]`)
+              .forEach((opt) => {
+                opt.classList.remove("selected");
+              });
+
+            // Select this option
+            this.classList.add("selected");
+
+            // Save answer
+            userAnswers[questionIndex] = optionIndex;
+
+            // Update stats
+            updateStats();
+          });
+        });
+      }
+
+      // Render essay questions
+      function renderEssayQuestions() {
+        const essayContainer = document.getElementById("essay-questions");
+        essayContainer.innerHTML = "";
+
+        essayQuestions.forEach((q, index) => {
+          const questionElement = document.createElement("div");
+          questionElement.className = "essay-question";
+          questionElement.innerHTML = `
+                    <div class="question-text">${index + 1}. ${q.question}</div>
+                    <textarea id="essay-${index}" placeholder="Type your answer here...">${
+            essayAnswers[index]
+          }</textarea>
+                `;
+
+          essayContainer.appendChild(questionElement);
+
+          // Add input event listener
+          document
+            .getElementById(`essay-${index}`)
+            .addEventListener("input", function () {
+              essayAnswers[index] = this.value;
+            });
+        });
+      }
+
+      // Update stats
+      function updateStats() {
+        const answered = userAnswers.filter((answer) => answer !== null).length;
+        document.getElementById("answered-questions").textContent = answered;
+      }
+
+      // Check answers
+      function checkAnswers() {
+        examChecked = true;
+        renderMCQQuestions();
+
+        // Show message
+        const correctAnswers = userAnswers.reduce((count, answer, index) => {
+          return count + (answer === mcqQuestions[index].correct ? 1 : 0);
+        }, 0);
+
+        alert(
+          `You have answered ${correctAnswers} out of ${mcqQuestions.length} MCQ questions correctly.\nEssay questions will be evaluated manually.`
+        );
+      }
+
+      // Show results
+      function showResults() {
+        const correctAnswers = userAnswers.reduce((count, answer, index) => {
+          return count + (answer === mcqQuestions[index].correct ? 1 : 0);
+        }, 0);
+
+        const score = (correctAnswers / mcqQuestions.length) * 100;
+        const formattedScore = score.toFixed(1);
+
+        // Update results display
+        document.getElementById(
+          "final-score"
+        ).textContent = `${formattedScore}%`;
+        document.getElementById("score-progress").style.width = `${score}%`;
+
+        // Generate score text
+        let scoreText = "";
+        let resultMessage = "";
+
+        if (score >= 90) {
+          scoreText = "Excellent! Outstanding performance!";
+          resultMessage =
+            "You have demonstrated exceptional understanding of microprocessors and microcontrollers.";
+        } else if (score >= 80) {
+          scoreText = "Very Good! Strong performance.";
+          resultMessage =
+            "You have a solid grasp of microprocessor concepts and architectures.";
+        } else if (score >= 70) {
+          scoreText = "Good! Satisfactory performance.";
+          resultMessage =
+            "You understand the key concepts but could benefit from reviewing some topics.";
+        } else if (score >= 60) {
+          scoreText = "Fair. Needs improvement.";
+          resultMessage =
+            "Consider reviewing the course materials and practicing more problems.";
+        } else {
+          scoreText = "Needs significant improvement.";
+          resultMessage =
+            "We recommend revisiting the course fundamentals and seeking additional help.";
+        }
+
+        document.getElementById("score-text").textContent = scoreText;
+        document.getElementById("result-message").textContent = resultMessage;
+
+        // Show results container
+        document.getElementById("results-container").classList.add("show");
+
+        // Scroll to results
+        document
+          .getElementById("results-container")
+          .scrollIntoView({ behavior: "smooth" });
+      }
+
+      // Reset exam
+      function resetExam() {
+        if (
+          !confirm(
+            "Are you sure you want to reset the exam? All your answers will be lost."
+          )
+        ) {
+          return;
+        }
+
+        userAnswers = Array(mcqQuestions.length).fill(null);
+        essayAnswers = Array(essayQuestions.length).fill("");
+        examChecked = false;
+
+        renderMCQQuestions();
+        renderEssayQuestions();
+        updateStats();
+
+        // Hide results
+        document.getElementById("results-container").classList.remove("show");
+      }
+
+      // Review answers
+      function reviewAnswers() {
+        // First scroll to top
+        window.scrollTo({ top: 0, behavior: "smooth" });
+
+        // Highlight incorrect answers
+        userAnswers.forEach((answer, index) => {
+          if (answer !== null && answer !== mcqQuestions[index].correct) {
+            const questionElement = document.getElementById(
+              `question-${index}`
+            );
+            questionElement.scrollIntoView({
+              behavior: "smooth",
+              block: "center",
+            });
+            questionElement.style.backgroundColor = "#fff9f9";
+            setTimeout(() => {
+              questionElement.style.backgroundColor = "";
+            }, 2000);
+          }
+        });
+      }
+
+      // Initialize when page loads
+      document.addEventListener("DOMContentLoaded", initExam);
+    </script>
+  </body>
+</html>
